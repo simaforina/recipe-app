@@ -1,0 +1,31 @@
+---
+description: Vercel AI SDK patterns for streaming and chat UIs (when dependencies are present)
+globs: **/*.{ts,tsx}
+alwaysApply: false
+---
+
+# Vercel AI SDK (recipe-app)
+
+Apply when `ai` / `@ai-sdk/*` packages are in the project. **Imports and method names change between major versions** — follow the installed package’s README and types.
+
+## Packages
+
+- **`ai`** — streaming helpers and core primitives.
+- **`@ai-sdk/[provider]`** — model providers (e.g. OpenAI).
+- **React integration** — import hooks/components from the path your version documents (e.g. `ai/react` or `@ai-sdk/react`).
+
+## Route handler (streaming)
+
+- Set **`export const maxDuration`** when your host allows long-running streams.
+- Parse the request body, call **`streamText`** (or the current equivalent) with **model + messages**, optional **tools**.
+- Return the **streaming HTTP response** using the helper your SDK version provides (e.g. UI message stream / data stream response — name varies by version).
+
+## Chat UI (client)
+
+- Mark interactive chat UI with **`'use client'`**.
+- Use **`useChat`** (or current hook) with options your version supports (e.g. multi-step / tool calls).
+- Render **messages** safely; for tool invocations, prefer structured UI over dumping raw JSON in production.
+
+## Security
+
+- Do not expose API keys in client bundles; call providers from **server** route handlers or Server Actions only.

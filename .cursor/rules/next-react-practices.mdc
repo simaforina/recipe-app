@@ -1,0 +1,58 @@
+---
+description: RSC architecture, async runtime APIs, caching, route handlers (Next 16 / App Router)
+globs: **/*.{ts,tsx}
+alwaysApply: false
+---
+
+# Next.js App Router — architecture and runtime (recipe-app)
+
+Confirm API shapes in `node_modules/next/dist/docs/` (see `AGENTS.md`); Next evolves quickly.
+
+## Component architecture
+
+- Prefer **React Server Components**; minimize `"use client"` to modules that need interactivity or browser-only APIs.
+- Add **error boundaries** where failures should isolate (e.g. `error.tsx`, granular boundaries when warranted).
+- Use **Suspense** for async UI and streaming; pair with meaningful fallbacks.
+- Optimize for **Core Web Vitals** when changing layouts, images, fonts, or heavy client JS.
+
+## Async request APIs (Server)
+
+Use **async** runtime helpers and await segment config when required by your Next version:
+
+```typescript
+const cookieStore = await cookies();
+const headersList = await headers();
+const { isEnabled } = await draftMode();
+```
+
+In **layouts/pages**, when `params` / `searchParams` are async (check typings), await them:
+
+```typescript
+const params = await props.params;
+const searchParams = await props.searchParams;
+```
+
+## Data fetching
+
+- **Default `fetch` caching** follows the current Next.js version — do not assume “cached by default”; set `cache` / `next.revalidate` / tags explicitly when you need deterministic behavior.
+- Use `cache: 'force-cache'` (or equivalent) only when a response should be statically reusable.
+- Use segment-level options such as `fetchCache` / route segment config when you need layout- or page-wide fetch behavior (see docs for valid values in this version).
+- Prefer **Server Components** for server data; use **SWR** or **TanStack Query** on the client when you need client-driven refetching or shared client cache.
+
+## Route handlers
+
+Dynamic routes receive **params on the route context**, not on `Request`:
+
+```typescript
+export const dynamic = "force-static"; // only when appropriate for the handler
+
+export async function GET(
+  _request: Request,
+  context: { params: Promise<Record<string, string | string[]>> }
+) {
+  const params = await context.params;
+  // ...
+}
+```
+
+Adjust `context` typing to match your route’s dynamic segments. Verify `export const dynamic` / caching flags against current docs.

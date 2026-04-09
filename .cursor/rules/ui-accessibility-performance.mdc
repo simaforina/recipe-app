@@ -1,0 +1,28 @@
+---
+description: Tailwind UI, accessibility, images, fonts, and performance habits
+globs: **/*.{ts,tsx}
+alwaysApply: false
+---
+
+# UI, accessibility, and performance (recipe-app)
+
+## Styling
+
+- Use **Tailwind CSS** with a **mobile-first** breakpoint strategy.
+- When **Shadcn UI** / **Radix** are added, prefer them for interactive primitives and consistent behavior.
+- Keep **spacing and layout** consistent with existing screens; use **CSS variables** for theme tokens when theming.
+
+## Accessibility
+
+- Use semantic HTML first; add **ARIA** only when semantics are insufficient.
+- Support **keyboard** operation for interactive controls; visible **focus** styles.
+- Meaningful **`alt`** text for informative images; decorative images alt="" or equivalent.
+- Aim for **WCAG 2.1** AA for new work; test critical flows with a **screen reader** when possible.
+
+## Performance
+
+- Use **`next/image`** with appropriate sizes and formats; lazy-load below-the-fold images when appropriate.
+- Rely on the bundler for **code splitting**; avoid loading large client modules in Server Components unnecessarily.
+- Use **`next/font`** for font loading and layout stability.
+- If tuning the **client router cache**, use supported **`staleTimes`** (or current experimental config) only as documented for this Next.js version.
+- Watch **LCP, INP, CLS** when changing above-the-fold content, scripts, or fonts.

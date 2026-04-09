@@ -1,8 +1,14 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #faf8f5;
+  --foreground: #1c1917;
+  --recipehub-primary: #c2410c;
+  --recipehub-primary-hover: #9a3412;
+  --recipehub-accent: #15803d;
+  --recipehub-muted: #78716c;
+  --recipehub-card: #ffffff;
+  --recipehub-border: #e7e5e4;
 }
 
 @theme inline {
@@ -14,13 +20,19 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #0c0a09;
+    --foreground: #fafaf9;
+    --recipehub-primary: #fb923c;
+    --recipehub-primary-hover: #fdba74;
+    --recipehub-accent: #4ade80;
+    --recipehub-muted: #a8a29e;
+    --recipehub-card: #1c1917;
+    --recipehub-border: #292524;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
 }

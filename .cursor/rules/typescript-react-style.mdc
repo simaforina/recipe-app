@@ -1,0 +1,28 @@
+---
+description: TypeScript and React code style for recipe-app
+globs: **/*.{ts,tsx}
+alwaysApply: false
+---
+
+# Code style and structure (TypeScript / React)
+
+## General
+
+- Write concise, readable TypeScript; prefer functional and declarative patterns.
+- Follow DRY; use early returns to reduce nesting.
+- Structure files logically: exports, subcomponents, helpers, types (order as fits the file).
+
+## Naming
+
+- Use descriptive names with auxiliary verbs (`isLoading`, `hasError`).
+- Prefix event handlers with `handle` (`handleClick`, `handleSubmit`).
+- Use lowercase with dashes for directory names (e.g. `components/auth-wizard`).
+- Prefer **named exports** for components.
+
+## TypeScript
+
+- Use TypeScript for all application code.
+- Prefer `interface` over `type` for object shapes unless a union or mapped type is required.
+- Avoid `enum`; use `as const` objects or maps for fixed sets of values.
+- Prefer inference where it stays clear; add explicit types at boundaries (props, public APIs).
+- Use `satisfies` when validating object literals against a wider type without widening the inferred type.

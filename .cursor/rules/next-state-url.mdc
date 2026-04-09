@@ -1,0 +1,22 @@
+---
+description: Client forms state, URL state with nuqs, minimizing client state
+globs: **/*.{ts,tsx}
+alwaysApply: false
+---
+
+# Forms and URL state (recipe-app)
+
+## Forms and server actions
+
+- Use **`useActionState`** (not deprecated `useFormState`) for form state tied to Server Actions.
+- Use **`useFormStatus`** for pending/disabled UI; use the **current** React typings for extra fields (`data`, `method`, `action`) when your React version exposes them.
+
+## URL state
+
+- Prefer **URL-driven state** for shareable filters/tabs/pagination when it fits the UX.
+- When **`nuqs`** is installed, use it for typed search-param state; keep serialization consistent with existing routes.
+
+## Client state
+
+- Keep **client-only state minimal**; derive what you can from server props, URL, or server actions.
+- Lift state only as high as needed; avoid global stores until the app’s complexity justifies them.

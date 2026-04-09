@@ -1,0 +1,29 @@
+---
+description: next.config.ts, tsconfig conventions, quality and testing
+globs: **/*.{ts,tsx}
+alwaysApply: false
+---
+
+# Config, quality, and testing (recipe-app)
+
+## Next.js config (`next.config.ts`)
+
+- Prefer **typed** `NextConfig` from `"next"`.
+- Enable options only when needed: e.g. **`bundlePagesRouterDependencies`**, **`serverExternalPackages`**, **`experimental.staleTimes`** — names and defaults change; copy from current docs.
+- After config changes, run **`npm run build`** locally.
+
+## TypeScript (`tsconfig.json`)
+
+- Keep **`strict`: true** unless there is a deliberate, documented exception.
+- This repo maps **`@/*` → `./*`** (not `./src/*`) — match `paths` when adding aliases.
+- Prefer **`moduleResolution`: `"bundler"`** with Next’s toolchain unless docs say otherwise.
+
+## Code quality
+
+- Handle errors at boundaries (handlers, actions, data loaders) with user-safe messages and logging as appropriate.
+- Prefer types at module boundaries; keep ESLint clean — run **`npm run lint`** after substantive edits.
+
+## Testing (when introduced)
+
+- Prefer **React Testing Library** for components; test behavior, not implementation details.
+- Cover **edge cases and error paths** for critical flows; add **a11y** checks where you automate quality gates.

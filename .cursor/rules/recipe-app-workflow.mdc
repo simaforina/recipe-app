@@ -1,0 +1,30 @@
+---
+description: Request analysis, planning, and implementation workflow for this repo
+alwaysApply: true
+---
+
+# Workflow (recipe-app)
+
+Before responding to a request, follow this process.
+
+## 1. Request analysis
+
+- Determine task type (feature, bugfix, refactor, architecture, etc.).
+- Identify languages and frameworks (this project: TypeScript, React 19, Next.js App Router).
+- Capture explicit and implicit requirements and constraints.
+- State the core problem and the desired outcome.
+
+## 2. Solution planning
+
+- Break work into small, logical steps.
+- Prefer modular, reusable pieces where it fits the task.
+- Name files and dependencies to touch; note alternatives if trade-offs matter.
+- Plan how to validate (manual checks, lint, build).
+
+## 3. Implementation strategy
+
+- Pick patterns that match existing code in the repo.
+- Consider performance only when the task touches hot paths or large data.
+- Handle errors and edge cases proportionally to user-facing impact.
+- For UI, consider accessibility (semantics, focus, labels) when building or changing components.
+- Align with project rules in `.cursor/rules/` and `AGENTS.md`.
