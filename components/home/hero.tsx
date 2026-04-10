@@ -1,52 +1,53 @@
+import Link from "next/link";
+
 export function Hero() {
   return (
     <section
-      className="relative overflow-hidden border-b border-[var(--recipehub-border)] px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-28"
+      className="relative overflow-hidden border-b border-[var(--recipehub-border)] bg-white px-4 pb-24 pt-16 dark:bg-[var(--background)] sm:px-6 sm:pb-28 sm:pt-20 lg:px-8 lg:pb-32 lg:pt-24"
       aria-labelledby="hero-heading"
     >
+      {/* Soft mesh blobs (Keynote-style) */}
       <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(194,65,12,0.15),transparent)] dark:bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(251,146,60,0.12),transparent)]"
+        className="pointer-events-none absolute left-[10%] top-0 h-[320px] w-[320px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle_at_center,var(--recipehub-mesh-blue),transparent_68%)] blur-3xl"
         aria-hidden
       />
-      <div className="relative mx-auto max-w-6xl">
-        <p className="mb-4 text-center text-sm font-semibold uppercase tracking-wider text-[var(--recipehub-primary)]">
-          SaaS + social for cooks
-        </p>
+      <div
+        className="pointer-events-none absolute right-0 top-1/4 h-[380px] w-[380px] translate-x-1/4 rounded-full bg-[radial-gradient(circle_at_center,var(--recipehub-mesh-cyan),transparent_70%)] blur-3xl"
+        aria-hidden
+      />
+      <div
+        className="pointer-events-none absolute bottom-0 left-1/3 h-[280px] w-[440px] rounded-full bg-[radial-gradient(circle_at_center,var(--recipehub-mesh-violet),transparent_72%)] blur-3xl"
+        aria-hidden
+      />
+
+      <div className="relative mx-auto max-w-4xl text-center">
+        <p className="recipehub-eyebrow">Recipe platform</p>
         <h1
           id="hero-heading"
-          className="mx-auto max-w-3xl text-center text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl lg:text-6xl"
+          className="mt-6 text-balance text-4xl font-semibold tracking-tight text-[var(--recipehub-primary)] sm:text-6xl sm:leading-[1.05] lg:text-7xl"
         >
-          Your recipes, your community, one hub
+          The place for your next great recipe.
         </h1>
-        <p className="mx-auto mt-6 max-w-2xl text-center text-lg leading-relaxed text-[var(--recipehub-muted)]">
-          Create structured recipes with ingredients and steps, discover dishes
-          from home cooks and bloggers, and engage with likes, comments, and
-          saves—tailored for everyday meals and niche diets alike.
+        <p className="mx-auto mt-6 max-w-2xl text-pretty text-base font-normal leading-relaxed text-slate-600 dark:text-slate-300 sm:text-lg sm:leading-relaxed">
+          Sign in to save recipes and share your kitchen. New here? Create an account in one step.
         </p>
-        <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
-          <button
-            type="button"
-            className="w-full rounded-xl bg-[var(--recipehub-primary)] px-8 py-3.5 text-base font-semibold text-white shadow-lg shadow-orange-900/20 transition-colors hover:bg-[var(--recipehub-primary-hover)] sm:w-auto dark:shadow-orange-950/30"
+        <div className="mt-12 flex flex-col items-stretch justify-center gap-4 sm:flex-row sm:items-center sm:justify-center">
+          <Link
+            href="/signup"
+            className="inline-flex w-full items-center justify-center rounded-full bg-[var(--recipehub-primary)] px-8 py-3.5 text-base font-semibold text-white shadow-md shadow-blue-600/15 transition-colors hover:bg-[var(--recipehub-primary-hover)] sm:w-auto"
           >
             Start cooking
-          </button>
-          <button
-            type="button"
-            className="w-full rounded-xl border border-[var(--recipehub-border)] bg-[var(--recipehub-card)] px-8 py-3.5 text-base font-semibold text-[var(--foreground)] transition-colors hover:bg-stone-50 dark:hover:bg-stone-900 sm:w-auto"
+          </Link>
+          <Link
+            href="/login"
+            className="inline-flex w-full items-center justify-center rounded-full border border-slate-200 bg-white/80 px-8 py-3.5 text-base font-semibold text-slate-700 shadow-sm backdrop-blur-sm transition-colors hover:border-slate-300 hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-800/60 dark:text-slate-200 dark:hover:bg-slate-800 sm:w-auto"
           >
-            Browse the feed
-          </button>
+            Sign in
+          </Link>
         </div>
-        <ul className="mt-12 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm text-[var(--recipehub-muted)]">
-          <li className="flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-[var(--recipehub-accent)]" />
-            Email & OAuth sign-in (coming soon)
-          </li>
-          <li className="flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-[var(--recipehub-accent)]" />
-            Save recipes &amp; build your profile
-          </li>
-        </ul>
+        <p className="mx-auto mt-10 max-w-xl text-center text-sm text-slate-500 dark:text-slate-400">
+          RecipeHub — share recipes, discover dishes, cook together.
+        </p>
       </div>
     </section>
   );

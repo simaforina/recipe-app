@@ -36,3 +36,8 @@ body {
   color: var(--foreground);
   font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
 }
+
+/* Next.js dev overlay / indicator (not part of app UI) */
+#next-logo {
+  display: none !important;
+}
